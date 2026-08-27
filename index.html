@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ccefff" />
+    <meta
+      name="description"
+      content="Ein buntes Lernspiel für deutsche Präpositionen."
+    />
+    <title>Wo ist Flitzi? – Präpositionen-Spiel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky-decoration" aria-hidden="true">
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+      <span class="sun"></span>
+    </div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Wo ist Flitzi?">
+          <div class="mascot" aria-hidden="true">🦊</div>
+          <div>
+            <p class="eyebrow">Deutsch macht Spaß!</p>
+            <h1>Wo ist Flitzi?</h1>
+          </div>
+        </div>
+
+        <div class="header-stats">
+          <div class="library-count" aria-label="Anzahl der Bilder">
+            <span aria-hidden="true">🖼️</span>
+            <strong id="libraryCount">116</strong>
+            <span>Bilder</span>
+          </div>
+          <div class="score-card" aria-label="Gesammelte Sterne">
+            <span aria-hidden="true">⭐</span>
+            <strong id="starCount">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="game-card" id="gameCard" aria-labelledby="questionTitle">
+        <div class="progress-area">
+          <div class="round-label">
+            <span id="roundText">Bild 1 von 10</span>
+            <div class="sound-controls">
+              <button
+                class="sound-button"
+                id="soundButton"
+                type="button"
+                aria-label="Satz vorlesen"
+                title="Satz vorlesen"
+              >
+                <span aria-hidden="true">🗣️</span>
+              </button>
+              <button
+                class="sound-button sound-toggle"
+                id="soundToggleButton"
+                type="button"
+                aria-label="Ton ausschalten"
+                aria-pressed="false"
+                title="Ton an oder aus"
+              >
+                <span id="soundToggleIcon" aria-hidden="true">🔉</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Fortschritt"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-stars" id="progressStars" aria-hidden="true"></div>
+        </div>
+
+        <div class="scene-frame" id="sceneFrame"></div>
+
+        <div class="question-area">
+          <p class="look-prompt">Schau genau! 👀</p>
+          <h2 id="questionTitle">
+            <span id="sentenceStart"></span>
+            <span class="sentence-gap">?</span>
+            <span id="sentenceEnd"></span>
+          </h2>
+          <p class="choose-prompt">Was passt?</p>
+        </div>
+
+        <div
+          class="choices"
+          id="choices"
+          role="group"
+          aria-label="Antwortmöglichkeiten"
+        ></div>
+
+        <div class="feedback-slot">
+          <div
+            class="feedback"
+            id="feedback"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+          <button class="next-button" id="nextButton" type="button" hidden>
+            Weiter <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="finish-card" id="finishCard" hidden aria-labelledby="finishTitle">
+        <div class="finish-burst" aria-hidden="true">🎉</div>
+        <p class="eyebrow">Runde geschafft!</p>
+        <h2 id="finishTitle">Super gemacht!</h2>
+        <div class="big-stars" id="bigStars" aria-label="Ergebnis"></div>
+        <p class="finish-score" id="finishScore"></p>
+        <p class="finish-message" id="finishMessage"></p>
+        <button class="play-again-button" id="playAgainButton" type="button">
+          <span aria-hidden="true">↻</span> Noch einmal spielen
+        </button>
+      </section>
+    </main>
+
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <footer>
+      <p>Mit Bildern lernen · Ganz ohne Werbung</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
